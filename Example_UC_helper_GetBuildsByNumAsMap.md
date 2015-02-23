@@ -1,6 +1,6 @@
 ##`UC_helper_GetBuildsByNumAsMap` can display a range of builds
 
-Here I provide an example of how to use an UC Dynamic Choice Parameter parameter with the `UC_helper_GetBuildsByNumAsMap` scriptlet to display a range of builds in a job submission form.
+Here I provide an example of how to use an UC Dynamic Choice Parameter parameter with the [`UC_helper_GetBuildsByNumAsMap`](https://github.com/imoutsatsos/jenkins-scriptlets/blob/master/UC_helper_GetBuildsByNumAsMap.groovy) scriptlet to display a range of builds in a job submission form.
 ### Configuration
 You start by adding  a new  UC-Dynamic Choice Parameter to your project.
 In this example I call this parameter `DATA_RUN`
