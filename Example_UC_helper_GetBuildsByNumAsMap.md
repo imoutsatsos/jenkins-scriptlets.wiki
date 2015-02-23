@@ -19,3 +19,13 @@ When rendered in the job submission form the Uno-Choice parameter will now displ
 Note how the returned numbers in this range are not consecutive as not all of the builds were successful.
 
 [[images/UC_BuildList_Success_001.jpg]]
+
+### Build Parameter
+
+Note that when the user selects one of the `DATA_RUN` parameter options and submits a build, the build is actually submitted with a parameter value representing the `key` of the selected option.
+
+For example:
+
+[[images/key_as_value.jpg]]
+
+The scriptlet allows you to customize the display of the parameter choice options while maintaining an internally standardize way to represent the parameter value submitted to the build.
