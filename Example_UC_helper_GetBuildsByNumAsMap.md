@@ -1,6 +1,6 @@
-Use UC_helper_GetBuildsByNumAsMap.groovy to display a range of builds
+#Use `UC_helper_GetBuildsByNumAsMap` scriptlet to display a range of builds
 
-This is an example of using an Uno-Choice Dynamic Parameter control with the UC_helper_GetBuildsByNumAsMap scriptlet to display a range of builds ina drop down box.
+Here I provide an example of how to use an Uno-Choice Dynamic Parameter control with the `UC_helper_GetBuildsByNumAsMap` scriptlet to display a range of builds in a drop down box.
 ## Configuration
 You start by adding  a new  UC-Dynamic Choice Parameter to your project.
 In this example I call this parameter `DATA_RUN`
@@ -12,5 +12,6 @@ Note that you can specify more than one job names by supplying a comma separated
 By default, the range map only inlcudes builds tagged with the `SUCCESS` status
 
 ## Parameter Display
-When rendered in th ejob submission form the Uno-Choice parameter will display a list of successful build choices from the specified job and build range
+When rendered in the job submission form the Uno-Choice parameter will display a list of successful build choices from the specified job and build range. Note how the returned numbers in this range are not consecutive as not all of the builds were successful.
+
 [[images/UC_BuildList_Success_001.jpg]]
