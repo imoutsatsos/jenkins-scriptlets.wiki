@@ -1,0 +1,9 @@
+## Other Scriptlets
+
+The following scriptlets provide custom functionality that has proven useful in many of my projects. I will try to categorize them as best as i can.
+
+### Post-Build Scriptlets
+#### writeXMLProperties_scriptlet
+  * Generates the XML file required for rendering a [Summary Display Plugin](https://wiki.jenkins-ci.org/display/JENKINS/Summary+Display+Plugin) report.
+  * The XML file generation is customized from a report configuration file
+  * For an example report configuration and detailed usage instructions see my BioUno blog entry [Consistent Reports for Data Analysis](http://biouno.org/2014/07/07/Consistent-Reports-for-Data-Analysis)
