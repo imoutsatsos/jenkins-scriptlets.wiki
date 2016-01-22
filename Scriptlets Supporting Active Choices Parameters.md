@@ -4,7 +4,7 @@ The following scriptlets are used to display dynamic parameter options when used
 
 #### [AC_React_ArtifactCollector](https://github.com/imoutsatsos/jenkins-scriptlets/blob/master/AC_React_ArtifactCollector.groovy)
 Displays a list of build artifacts from a specified build of a Jenkins project. 
-  * The scriptlet returns a **map** in the form of artifact_URL=artifact_Name. 
+  * The scriptlet returns a **map** in the form of `artifact_URL=artifact_Name`. 
   * You can filter the artifacts by extension
   * The user makes selections on human-readable artifact names
   * The Active Choice selected artifacts are returned as URLs to the artifacts
@@ -35,8 +35,8 @@ Similarly to the `getBuildByNumber_scriptlet` (above)
   * it can return builds with a certain build status (the default is SUCCESS)
 
 In addition
-  * it can display user-friendly choice options while internally returning the map key as a build parameter. The map key is in a standardized build reference format (JOB#BUILD_NUMBER)
+  * it can display user-friendly choice options while internally returning the map key as a build parameter. The map key is in a standardized build reference format (`JOB_NAME#BUILD_NUMBER`)
 
-The JOB#BUILD_NUMBER format is used as the standard input parameter format to other scriptlets to generate additional build information
+The `JOB_NAME#BUILD_NUMBER` format is used as the standard input parameter format to other scriptlets to generate additional build information
 
 See [here](https://github.com/imoutsatsos/jenkins-scriptlets/wiki/Example_UC_helper_GetBuildsByNumAsMap) for details on a `UC_helper_GetBuildsByNumAsMap` usage example.
