@@ -9,3 +9,38 @@
 | field.key.TAB_NAME | data.selector  | yes      | key_prefix                               | data                                              | A key selector. The key_prefix selects which keys from the summary.properties file will be reported in the named tab                                                                                                                                                                 |
 | field.key.color    | data.display   | no       | Valid HTML color name                    | black                                             | The color used for the field key display                                                                                                                                                                                                                                             |
 | field.value.color  | data.display   | no       | Valid HTML color name                    | blue                                              | The color used for the field value display                                                                                                                                                                                                                                           |
+
+## Example of a report configuration file
+
+```
+# Build Report Configuration
+# 11/May/2016 16:30
+
+summary.properties=JData_MD.properties
+report.style=tab
+
+tab.header=DESCRIPTION,METADATA,MEASUREMENTS,CALCULATED,PROPERTIES,WELL_TREATMENT
+
+content.DESCRIPTION=field
+field.key.DESCRIPTION=data
+field.key.color=black
+field.value.color=blue
+
+content.METADATA=table
+table.data.METADATA=meta.csv
+
+content.MEASUREMENTS=table
+table.data.MEASUREMENTS=measure.csv
+
+content.CALCULATED=table
+table.data.CALCULATED=calculated.csv
+
+content.PROPERTIES=table
+table.data.PROPERTIES=JData_MD.properties
+separator.PROPERTIES==
+
+content.WELL_TREATMENT=table
+table.data.WELL_TREATMENT=aeos.txt
+separator.WELL_TREATMENT=\t
+table.length.WELL_TREATMENT=20
+```
