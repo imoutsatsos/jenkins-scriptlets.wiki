@@ -6,4 +6,5 @@ The following scriptlets provide custom functionality that has proven useful in 
 #### writeXMLProperties_scriptlet
   * Generates the XML file required for rendering a [Summary Display Plugin](https://wiki.jenkins-ci.org/display/JENKINS/Summary+Display+Plugin) report.
   * The XML file generation is customized from a report configuration file
-  * For an example report configuration and detailed usage instructions see my BioUno blog entry [Consistent Reports for Data Analysis](http://biouno.org/2014/07/07/Consistent-Reports-for-Data-Analysis)
+  * Report configuration properties and an example on the [wiki page](https://github.com/imoutsatsos/jenkins-scriptlets/wiki/Summary-Display-Configuration-Properties)
+  * For more detailed usage instructions see my BioUno blog entry [Consistent Reports for Data Analysis](http://biouno.org/2014/07/07/Consistent-Reports-for-Data-Analysis)
