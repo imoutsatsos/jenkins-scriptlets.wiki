@@ -12,15 +12,36 @@
 | content.TAB_NAME | data | yes | field,table | field | Defines the content to be displayed in the named report tab                                                                                         |
 |                  |      |     |             | table | If content.TAB_NAME=table additional properties are required to define the table header, data, display rows and data selection criteria. See below. |
 | table.data.TAB_NAME | data | yes | Path or URL to data source file | measure.csv                                  | A reference to a data file that will provide table data in a delimited format. A URL resource is also valid                                         |
-| table.select.TAB_NAME | data.selector|no |Data row selection criteria formatted as a Groovy map. Operator values and Text Values must be delimited by single quotation marks. See examples 1-5 |[SERIAL_ID:1..10,TYPE:[\'DynamicReferenceParameter']]
-[SERIAL_ID:[1,3,5],TYPE:[\'CascadeChoiceParameter']]
-[SERIAL_ID:[operator:\'in\', value:1..5], NUM2:[operator:\'>=\',value:7], TYPE:[\'DynamicReferenceParameter\']]
-'[NAME:[operator:\'matches\', negate:true, value:[/(?i).*uild/]]]'
-[PROPERTY:[operator:\'startsWith\', value:[\'data\',\'plate\']]]| The selection criteria expression must evaluate to a valid Groovy map. |
+| table.select.TAB_NAME | data.selector|no |Data row selection criteria formatted as a Groovy map|See Additional Notes below| The selection criteria expression must evaluate to a valid Groovy map. <br> Operator values and Text Values must be delimited by single quotation marks. See examples 1-5 and additional notes below.|
 | separator.TAB_NAME  | data | no  | value delimiter                 | , (default) \t = (for key=value data format) | The value delimiter used in the data file                                                                                                           |
 | table.header.TAB_NAME   | data.selector | no  | comma delimited list of column names | Image_Number,Object_Number,Metadata_Barcode,Metadata_Column | Property defines the subset of the columns to be displayed. If a column name is not found in the data table, the column is skipped (not displayed). If the table header property key is not included then the table will include,all the columns of the original data. |
 | table.length.TAB_NAME   | data.display | no  | number                               | 10                                                          | Number of rows of table data that will be displayed. If this property key is missing the entire table will be used                                                                                                                                                     |
 | table.imgwidth.TAB_NAME | data.display | no  | number                               | 150                                                         | When images are rendered this property adjusts the default image width. If this property is not defined a default width=200 is used                                                                                                                                    |
+
+## Additional notes
+
+### table.select.TAB_NAME: data.selector
+* The selection criteria expression must evaluate to a valid Groovy map. 
+* All selection criteria are AND joined (OR queries are not supported)
+* Data table column names are used as the Map Keys
+* Map values can be in several formats depending on whether an exact match or a relational comparison is used.
+* **Exact matches** require a value that can be any of the following:
+  * A groovy *range* of integers in the format x..y (Example 1)
+  * A *list* of values that will be matched exactly. String lists are allowed but each string element must be enclosed in single (delimited) quotation marks (like \'String\') (Example 2)
+* **Relational matches** must be formatted as a 2 element groovy map with *operator* and *value* as keys. 
+  * A 3rd optional *negate* key with values *true/false* can be included. This allows the selection of rows that do not match the selection criteria. (Example 4)
+* The operator and value keys support the following values (see examples). 
+  * Operator Key: Typical relational operators are supported as values: >,<,>=,<= The groovy 'in' operator is also accepted.
+  * Value Key: Values similar to those used for exact matches
+* **Partial matches** are supported by the '*contains*', '*startsWith*', '*endsWith*' and '*matches*' operators. (Examples 4, 5)
+
+### table.select.TAB_NAME: Examples
+1. [SERIAL_ID:1..10,TYPE:[\'DynamicReferenceParameter\']]
+2. [SERIAL_ID:[1,3,5],TYPE:[\'CascadeChoiceParameter\']]
+3. [SERIAL_ID:[operator:\'in\', value:1..5], NUM2:[operator:\'>=\',value:7], TYPE:[\'DynamicReferenceParameter\']]
+4. [NAME:[operator:\'matches\', negate:true, value:[/(?i).*uild/]]]
+5. [PROPERTY:[operator:\'startsWith\', value:[\'data\',\'plate\']]]
+
 ## Example of a report configuration file
 
 ```
