@@ -9,6 +9,10 @@ Displays a list of build artifacts from a specified build of a Jenkins project.
   * The user makes selections on human-readable artifact names
   * The Active Choice selected artifacts are returned as URLs to the artifacts
 
+####[AC_getAllJobsFromFolders](https://github.com/imoutsatsos/jenkins-scriptlets/blob/master/AC_getAllJobsFromFolders.groovy)
+* Returns a map of the server job names keyed to the folder/job name
+* The user makes selections on human-readable job names
+
 #### [getBuildByNumber_scriptlet](https://github.com/imoutsatsos/jenkins-scriptlets/blob/master/getBuildByNumber_scriptlet.groovy)
 Returns a **list** of human readable names for the builds of a specified Jenkins project. The list can act as a **surrogate 'Run-Type'** Jenkins parameter, but with the following advantages:
   * it can return builds within a user defined build number range
