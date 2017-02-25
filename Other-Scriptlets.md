@@ -1,6 +1,10 @@
 ## Other Scriptlets
 
 The following scriptlets provide custom functionality that has proven useful in many of my projects. I will try to categorize them as best as i can.
+### Build Scriptlets
+#### copyJobConfig
+* Finds and copies a specified job configuration (config.xml file) into the project workspace
+* Works with the Cloudbees Folder plugin namespaces
 
 ### Post-Build Scriptlets
 #### writeXMLProperties_scriptlet
