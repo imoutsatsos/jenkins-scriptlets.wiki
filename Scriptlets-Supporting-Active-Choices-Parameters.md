@@ -9,7 +9,7 @@ Displays a list of build artifacts from a specified build of a Jenkins project.
   * The user makes selections on human-readable artifact names
   * The Active Choice selected artifacts are returned as URLs to the artifacts
 
-####[AC_getAllJobsFromFolders](https://github.com/imoutsatsos/jenkins-scriptlets/blob/master/AC_getAllJobsFromFolders.groovy)
+#### [AC_getAllJobsFromFolders](https://github.com/imoutsatsos/jenkins-scriptlets/blob/master/AC_getAllJobsFromFolders.groovy)
 * Returns a map of the server job names keyed to the folder/job name
 * The user makes selections on human-readable job names
 
