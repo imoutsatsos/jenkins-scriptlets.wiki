@@ -26,7 +26,7 @@ Identifies a file extension and returns a fileType label.
 Sometimes you want to autodetect a file type. Given a file extension, the scriptlet will auto-select one of several predefined options such as IMAGE, BINARY, TEXT, HTML, CSV_TABLE, TSV_TABLE. By adding new options to the extensions arrays, additional file types can be detected. Note that the user can override the auto-detected file type
 
 #### [UC_helper_getStaticPropertyKey](https://github.com/imoutsatsos/jenkins-scriptlets/blob/master/UC_helper_getStaticPropertyKey.groovy)
-Returns a property key residing in a static properties file as a **list**. Usually the properties file is stored in the Jenkins `userContent/properties` folder
+Returns a **list** with the values of a Java-style property stored in a static properties file. Static properties files are served from the Jenkins `userContent/properties` folder
 
 A single property value will generate a single Active Choice option value, while a comma separated value list will generated multiple option values.
 
