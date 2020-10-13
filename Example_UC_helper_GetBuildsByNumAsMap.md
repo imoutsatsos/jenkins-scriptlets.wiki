@@ -32,7 +32,7 @@ Note how the returned numbers in this range are not consecutive as not all of th
 
 ### Build Parameter
 
-Note that when the user selects one of the `DATA_RUN` parameter options and submits a build, the build is actually submitted with a parameter value representing the `key` of the selected option.
+Note that when the user selects one of the `SOURCE_BUILD` parameter options and submits a build, the build is actually submitted with a parameter value representing the `key` of the selected option.
 
 For example:
 
