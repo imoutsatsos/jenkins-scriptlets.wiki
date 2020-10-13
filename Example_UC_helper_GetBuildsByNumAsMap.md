@@ -1,20 +1,30 @@
-##Select from a defined range of a Jenkins project builds
+## Select from a defined range of a Jenkins project builds
 
-Here I provide an example of how to use the [`UC_helper_GetBuildsByNumAsMap`](https://github.com/imoutsatsos/jenkins-scriptlets/blob/master/UC_helper_GetBuildsByNumAsMap.groovy) scriptlet with an Active Choices parameter to display and select from a user-defined range of project builds. Note that the  [Active Choices](https://wiki.jenkins-ci.org/display/JENKINS/Active+Choices+Plugin) plugin was originally known as the Uno-Choice plugin, a name that is used in this page.
+### Motivation
+We want to select artifacts from a particular job build. We will use 2 Active Choice parameters such that in the first one the user selects the job build (from a list of human readable build labels) and the second one updates dynamically to display the artifacts of the selected build.
+
+This example explains how we can retrieve builds in a specified range of a job, and display them as human readable list of options to the user.
+
+The first Active Choice parameter uses the [`UC_helper_GetBuildsByNumAsMap`](https://github.com/imoutsatsos/jenkins-scriptlets/blob/master/UC_helper_GetBuildsByNumAsMap.groovy) scriptlet to display a user-defined range of project builds. 
+
+Note that the  [Active Choices](https://wiki.jenkins-ci.org/display/JENKINS/Active+Choices+Plugin) plugin was originally known as the Uno-Choice plugin, a name that is used in this page.
+
 ### Configuration
-You start by adding  a new  UC-Dynamic Choice Parameter to your project.
-In this example I call this parameter `DATA_RUN`
+We start by adding  a new  UC-Dynamic Choice (Active Choices) Parameter to the project.
 
-[[images/UC_helper_GetBuildByNumAsMap_001.jpg]]
+In this example we call this parameter `SOURCE_BUILD`
+We specify the 'job' and the returned 'build range' with three scriptlet parameters. 
+1. vSearchSpace : this is the name of one (or more) jobs that we want to retrieve a range of builds from
+2. f: (for first) specifies the start range number of build to be returned
+3. l: (for last) the end range number of builds to be returned. If no value is provided all builds starting with 'f' will be included
 
-As you see in this example, we specify the returned build range with two scriptlet parameters. Parameter `f` (for first) specifies the start range number  and parameter `l` (for last) the end range number. We also specify the `JOB_NAME` where we want to search using the `vSearchSpace` script parameter.
-
-Note that you can specify a combined job search space with more than one job names if this is required by  your project. You simply need to supply a comma separated list of job names for the `vSearchSpace` parameter .
+Note that we can specify a combined job search space with more than one job names if this is required by  your project. In this case we supply a comma separated list of job names for the `vSearchSpace` parameter .
 
 By default, the range map only includes builds tagged with the `SUCCESS` status
+[[images/UC_helper_GetBuildByNumAsMap_001.jpg]]
 
 ### Parameter Display
-When rendered in the job submission form the Uno-Choice parameter will now display a list of successful build choices belonging to the specified job and build range. 
+When the Active Choice parameter is rendered in the build form it displays a list of successful builds belonging to the specified job and satisfying the build range criteria. 
 
 Note how the returned numbers in this range are not consecutive as not all of the builds were successful.
 
